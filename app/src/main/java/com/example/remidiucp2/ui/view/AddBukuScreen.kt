@@ -53,11 +53,7 @@ fun AddBukuScreen(
             Button(
                 onClick = {
                     coroutineScope.launch {
-                        viewModel.perbaruiBuku( // Assuming 'perbaruiBuku' is used for add/update or I missed 'tambahBuku' in repo.
-                            // Wait, the repo had 'tambahKategori' but 'perbaruiBuku'.
-                            // Let me check Dao/Repo again. Dao has 'tambahBuku', Repo has 'perbaruiBuku'. 
-                            // Repo might be missing 'tambahBuku'. I need to fix that if so.
-                            // For now I'll create a new object.
+                        viewModel.tambahBuku(
                             Buku(
                                 judul = judul,
                                 idKategori = idKategori.toLongOrNull()

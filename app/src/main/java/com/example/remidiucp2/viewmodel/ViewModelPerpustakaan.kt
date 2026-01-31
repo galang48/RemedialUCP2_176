@@ -15,8 +15,7 @@ class ViewModelPerpustakaan(private val repository: RepositoryPerpustakaan) : Vi
     val uiStateKategori = repository.getAllKategori()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    val uiStateKategori = repository.getAllKategori()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
 
     private val _kategoriDipilih = kotlinx.coroutines.flow.MutableStateFlow<Kategori?>(null)
     val kategoriDipilih = _kategoriDipilih.asStateFlow()
